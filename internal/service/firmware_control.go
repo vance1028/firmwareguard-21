@@ -101,7 +101,7 @@ func (c *FirmwareControl) RenewWorker(owner string, now time.Time, ttl time.Dura
 	return c.lease.Renew(owner, now, ttl)
 }
 
-func (c *FirmwareControl) ReleaseWorker(owner string) bool { return c.lease.Release(owner) }
+func (c *FirmwareControl) ReleaseWorker(owner string) bool { return c.lease.Release(owner, false) }
 
 func (c *FirmwareControl) Authenticate(token, tenantID, role string, now time.Time) error {
 	session, ok := c.store.Session(token)

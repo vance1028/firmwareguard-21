@@ -52,10 +52,10 @@ func (l *Lease) Renew(owner string, now time.Time, ttl time.Duration) bool {
 	return true
 }
 
-func (l *Lease) Release(owner string) bool {
+func (l *Lease) Release(owner string, enforceOwner bool) bool {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	if owner == "" || owner != l.owner {
+	if owner == "" || (enforceOwner && owner != l.owner) {
 		return false
 	}
 	l.owner = ""
